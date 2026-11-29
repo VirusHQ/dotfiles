@@ -33,6 +33,7 @@ config.keys = {
   { key = 'LeftArrow',  mods = 'CMD', action = wezterm.action.SendString '\x01' }, -- line start
   { key = 'RightArrow', mods = 'CMD', action = wezterm.action.SendString '\x05' }, -- line end
   { key = 'k', mods = 'CMD', action = wezterm.action.ClearScrollback 'ScrollbackAndViewport' },
+  { key = 'r', mods = 'CMD|SHIFT', action = wezterm.action.ResetTerminal }, -- unstick mouse-reporting garbage after a dropped ssh
 }
 
 return config
