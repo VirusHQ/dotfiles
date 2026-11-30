@@ -20,6 +20,9 @@ setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 fpath=($BREW/share/zsh/site-functions $fpath)
 autoload -Uz compinit && compinit -C
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'   # case-insensitive
+# Hide clang* from command completion so `cla<Tab>` -> claude.
+# They still come back when nothing else matches (e.g. `clan<Tab>`).
+zstyle ':completion:*:*:-command-:*:commands' ignored-patterns 'clang*'
 
 # --- Aliases (eza) ---
 alias ls='eza --group-directories-first'
@@ -31,6 +34,8 @@ source <(fzf --zsh)          # Ctrl-R history, Ctrl-T files, Alt-C folders
 eval "$(zoxide init zsh)"    # z <name>, zi = picker
 alias lg='lazygit'
 alias t='tmux new -A -s main'   # attach to (or create) session "main"
+# `claude` always starts in ~/claude; `command claude` runs it in the current dir.
+claude() { cd ~/claude && command claude "$@"; }
 
 # --- Prompt ---
 source $BREW/share/powerlevel10k/powerlevel10k.zsh-theme
