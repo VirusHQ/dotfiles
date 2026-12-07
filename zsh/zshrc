@@ -34,6 +34,7 @@ source <(fzf --zsh)          # Ctrl-R history, Ctrl-T files, Alt-C folders
 eval "$(zoxide init zsh)"    # z <name>, zi = picker
 alias lg='lazygit'
 alias t='tmux new -A -s main'   # attach to (or create) session "main"
+alias brain='cd "$HOME/My Drive/obsidian/Virus" && command claude'   # Claude Code in the Obsidian vault (bypasses the cd-to-~/claude wrapper)
 # `claude` always starts in ~/claude; `command claude` runs it in the current dir.
 claude() { cd ~/claude && command claude "$@"; }
 
